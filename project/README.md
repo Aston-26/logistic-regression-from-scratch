@@ -21,7 +21,7 @@ pytest test_project.py
 - Features - The number of attributes of each data point
 - Epochs - The number of iterations over the entire dataset (all samples)
 - Simulations - How many times to run the program with the same parameters, using a new random dataset each time
-- Learning rate - The amount the weights are updated during gradient descent. A greater learning rate means larger steps are taken
+- Learning rate - The amount the weights are updated during gradient descent, a greater learning rate means larger steps are taken.
 
 ## In-depth file overview
 - **`project.py`** - Used to run the machine learning algorithm and change parameters using the command line interface
