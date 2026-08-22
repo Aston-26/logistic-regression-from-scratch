@@ -1,5 +1,5 @@
 # Logistic regression from scratch
-#### Video Demo:  <URL HERE>
+#### Video Demo:  https://youtu.be/VZQb5tTwf2Y
 #### Description: My final project for Harvard's CS50P (CS50's Introduction to Programming with Python)! An implementation of logistic regression in Python from scratch, using only NumPy and Scikit-Learn. Supports random generation of datasets with specific parameters and control over training parameters.
 
 ## How to run
