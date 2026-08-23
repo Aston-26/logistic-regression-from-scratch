@@ -1,6 +1,6 @@
 # Logistic regression from scratch
 #### Video Demo:  https://youtu.be/VZQb5tTwf2Y
-#### Description: My final project for Harvard's CS50P (CS50's Introduction to Programming with Python)! An implementation of logistic regression in Python from scratch, using only NumPy and Scikit-Learn. Supports random generation of datasets with specific parameters and control over training parameters.
+#### Description: My final project for Harvard's CS50P (CS50's Introduction to Programming with Python)! An implementation of logistic regression in Python from scratch, using NumPy for linear algebra and Scikit-Learn for random generation of datasets. Supports random generation of datasets with specific parameters and control over training parameters.
 
 ## How to run
 - Install dependencies
@@ -42,11 +42,14 @@ pytest test_project.py
 
 
 ## Effect of changing parameters
-- More samples means less variance in accuracy between each simulation due to the law of large numbers
-- More features means more complex data, so potential for higher accuracy but requires more training to be done on the data
-- More epochs ensure the cost function can reach its minimum every time but after a certain point more epochs are useless
-- More simulations means less variance in final accuracy result
-- A higher learning rate can speed up training and reduce the number of epochs required but can also cause the model to bounce around the optimal value without reaching it
+
+This is a combination of what is expected and what I observed when varying one parameter while keeping the rest constant.
+
+- Number of samples - More samples means the measured accuracy is more consistent between simulations since random fluctuations have less effect on the final result
+- Number of features - More features can potentially improve classification accuracy, but also increase the complexity of training and computation required
+- Number of epochs - More epochs give more opportunities to reach the minimum of the cost function, but after converging to the minimum more epochs are essentially useless and increase computation required
+- Number of simulations - More simulations means more consistent final accuracy results as random variation between simulations is averaged out
+- Learning rate - A higher learning rate can speed up training and reduce the number of epochs required but can also cause the model to overshoot or never converge to the optimal value
 
 ## Limitations
 - Each simulation tests the model on the same data it is trained on, so we can only test the training accuracy of the model, not its ability to classify unseen data
