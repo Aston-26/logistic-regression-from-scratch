@@ -54,7 +54,7 @@ This is a combination of what is expected and what I observed when varying one p
 ## Checking against Scikit-Learn
 `simulate()` also trains Scikit-Learn's `LogisticRegression` (with regularisation turned off) on the same data and compares its weights and bias to mine. Running 100 simulations with 1000 samples, 10 features and 20000 epochs the largest differences were on the order of $10^{-7}$, confirming that my implementation is correct.
 
-This comparison also showed why checking my model gave the same classifications as Scikit-Learn is not enough on its own. With the old parameters of 0.05 for learning rate and 1000 epochs, the accuracy of my model was almost identical to Scikit-Learn's, but its weights could differ by more than 1, for example 3.4 instead of 5.5, because gradient descent had not finished converging. Increasing the learning rate to 0.2 and the number of epochs fixed this.
+This comparison also showed why just checking my model gave the same classifications as Scikit-Learn is not enough on its own. With the old parameters of 0.05 for learning rate and 1000 epochs, the accuracy of my model was almost identical to Scikit-Learn's, but its weights could differ by more than 1, for example 3.4 instead of 5.5, because gradient descent had not finished converging. Increasing the learning rate to 0.2 and the number of epochs fixed this.
 
 ## Limitations
 - Each simulation tests the model on the same data it is trained on, so we can only test the training accuracy of the model, not its ability to classify unseen data
