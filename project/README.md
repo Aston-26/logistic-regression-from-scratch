@@ -32,7 +32,7 @@ pytest test_project.py
 
   - `predict(X, w, b)` - Takes three inputs, `X`, `w` and `b` all as described above, then applies the learned parameters `w` and `b` to `X`. It uses the sigmoid function along with the results from training to classify each data point,  then returns a 1D array `y_predicted` of boolean predictions.
 
-  - `simulate(samples, features, epochs, seed)` - Takes `samples`, `features`, `epochs` and `seed` as input, the former three as described above. Seed is an optional input allowing the same data set to be used in multiple different simulations, which is useful in testing the effect of changing one of the parameters. It randomly generates the dataset using Scikit-Learn and then returns `accuracy`, which is how accurate the predictions are to the actual data.
+  - `simulate(samples, features, epochs, seed)` - Takes `samples`, `features`, `epochs` and `seed` as input, the former three as described above. Seed is an optional input allowing the same data set to be used in multiple different simulations, which is useful in testing the effect of changing one of the parameters. It randomly generates the dataset using Scikit-Learn and then returns `accuracy`, which is how accurate the predictions are to the actual data, along with `weight_diff` and `bias_diff`, the largest differences from Scikit-Learn's weights and bias.
 
   - `main()` - Manages the command line interface for the program, getting user input, calling appropriate functions and printing results.
 
@@ -50,6 +50,9 @@ This is a combination of what is expected and what I observed when varying one p
 - Number of epochs - More epochs give more opportunities to reach the minimum of the cost function, but after converging to the minimum more epochs are essentially useless and increase computation required
 - Number of simulations - More simulations means more consistent final accuracy results as random variation between simulations is averaged out
 - Learning rate - A higher learning rate can speed up training and reduce the number of epochs required but can also cause the model to overshoot or never converge to the optimal value
+
+## Checking against scikit-learn
+`simulate()` also trains Scikit-Learn's `LogisticRegression` (with regularisation turned off) on the same data and compares its weights and bias to mine. Running 100 simulations with 1000 samples, 10 features and 20000 epochs the largest differences were on the order of $10^{-7}$, confirming that my implementation is correct.
 
 ## Limitations
 - Each simulation tests the model on the same data it is trained on, so we can only test the training accuracy of the model, not its ability to classify unseen data
