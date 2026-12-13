@@ -38,8 +38,8 @@ def test_train():
 
 
 def test_simulate():
-    accuracy1 = simulate(100, 2)
-    accuracy2 = simulate(10000, 5, 100)
+    accuracy1, _, _ = simulate(100, 2)
+    accuracy2, _, _ = simulate(10000, 5, 100)
 
     assert 0 <= accuracy1 <= 1
     assert 0 <= accuracy2 <= 1
