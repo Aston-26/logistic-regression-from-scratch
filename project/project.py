@@ -1,11 +1,12 @@
 import numpy as np # numpy used for linear algebra
 from sklearn.datasets import make_classification # scikit-learn used to create random datasets
+from sklearn.linear_model import LogisticRegression # used to compare my results to a model that is known to be correct
 
 # Value of constants can be changed here if required
 DEFAULT_SAMPLES = 200
 DEFAULT_FEATURES = 2
-DEFAULT_LR = 0.05
-DEFAULT_EPOCHS = 1000
+DEFAULT_LR = 0.20
+DEFAULT_EPOCHS = 50000
 DEFAULT_SEED = None
 
 def sigmoid(z):
@@ -55,10 +56,13 @@ def simulate(samples=DEFAULT_SAMPLES, features=DEFAULT_FEATURES, epochs=DEFAULT_
         )
 
     w, b = train(X, y, DEFAULT_LR, epochs)
+    model = LogisticRegression(C=np.inf, tol=1e-10, max_iter=10000).fit(X, y) # C=np.inf turns off the scikit-learn penalty so it solves the same problem as my model
+    weight_diff = np.max(np.abs(w - model.coef_))
+    bias_diff = abs(b - model.intercept_[0])
     y_predicted = predict(X, w, b)
     accuracy = np.mean(y_predicted == y)
 
-    return accuracy
+    return accuracy, weight_diff, bias_diff
 
 
 def main():
@@ -69,11 +73,15 @@ def main():
         print(f"Features: {DEFAULT_FEATURES}")
         print(f"Learning rate: {DEFAULT_LR}")
         print(f"Epochs: {DEFAULT_EPOCHS}")
-        accuracy = simulate()
+        accuracy, weight_diff, bias_diff = simulate()
         print(f"Accuracy: {accuracy * 100:.2f}%")
+        print(f"Largest difference from scikit-learn's weights: {weight_diff:.1e}")
+        print(f"Difference from scikit-learn's bias: {bias_diff:.1e}")
 
     elif flag == 1:
         accuracies = []
+        weight_differences = []
+        bias_differences = []
         samples = int(input("Number of samples: "))
         features = int(input("Number of features: "))
         epochs = int(input("Number of epochs: "))
@@ -81,12 +89,16 @@ def main():
         print("-"*40)
 
         for i in range(simulations):
-            accuracy = simulate(samples, features, epochs)
+            accuracy, weight_diff, bias_diff = simulate(samples, features, epochs)
             accuracies.append(accuracy)
+            weight_differences.append(weight_diff)
+            bias_differences.append(bias_diff)
             print(f"Accuracy in simulation {i + 1}: {accuracy * 100:.2f}%")
             print("-"*40)
 
         print(f"Average accuracy over {simulations} simulations is {np.mean(accuracies) * 100:.2f}%")
+        print(f"Largest difference from any of scikit-learn's weights: {np.max(weight_differences):.1e}")
+        print(f"Largest difference from scikit-learn's bias: {np.max(bias_differences):.1e}")
 
     else:
         print("Invalid input")
